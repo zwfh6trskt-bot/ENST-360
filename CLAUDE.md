@@ -16,3 +16,5 @@
   et du restaurant du foyer des garçons (`NR` dans `app8-data.js`), photo de la résidence de Sidi Abdellah (`WRES6`), plan du campus
   plus grand / emplacements et photos des lieux (`CM`, `CMN` dans `index.html`, photos `campus/<n>.webp`).
 - **Tester** : `python3 -m http.server` puis Playwright (Chrome : `/usr/bin/google-chrome`) ; Supabase n'est pas joignable depuis la session.
+- **Round 9** (`app9-data.js` / `app9.js` / `app9.css`, `supabase/enstp360-v9.sql`) : Transport en rubriques, covoiturage (`carpool_offers`), Wall of Legacy.
+  En attente : photo du trophée et vidéo (`LEGACY9` dans `app9-data.js`).
