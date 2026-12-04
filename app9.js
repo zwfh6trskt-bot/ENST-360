@@ -174,6 +174,24 @@ function fx9Start() {
   })(0);
 }
 
+/* ---------- accueil : sous le titre, les sous-rubriques en un ou deux mots ---------- */
+var META9 = {
+  'p-plan': ['Plan', 'Map', 'المخطط'], 'p-photos': ['Photos', 'Photos', 'الصور'],
+  'e-edt': ['Emplois du temps', 'Timetables', 'جداول التوقيت'], 'e-tch': ['Enseignants', 'Teachers', 'الأساتذة'],
+  's-proc': ['Démarches', 'Procedures', 'الإجراءات'], 's-bourse': ['Bourse', 'Grant', 'المنحة'],
+  'v-eat': ['Manger', 'Food', 'الأكل'], 'v-trans': ['Transport', 'Transport', 'النقل'], 'v-health': ['Santé', 'Health', 'الصحة'], 'v-print': ['Impression', 'Printing', 'الطباعة'],
+  'l-clubs': ['Clubs', 'Clubs', 'النوادي'], 'l-sport': ['Sport', 'Sport', 'الرياضة'], 'l-out': ['Sorties', 'Outings', 'الخرجات'],
+  'r-men': ['Hommes', 'Men', 'رجال'], 'r-women': ['Femmes', 'Women', 'نساء'], 'r-howto': ['Inscription', 'Registration', 'التسجيل'], 'r-transfer': ['Transfert', 'Transfer', 'التحويل'],
+  't-tips': ['Conseils', 'Tips', 'نصائح'], 't-reco': ['Recommandations', 'Recommendations', 'توصيات'], 't-reports': ['Rapports', 'Reports', 'التقارير'],
+  'incubateur': ['Incubateur', 'Incubator', 'الحاضنة'], 'cde': ['CDE', 'CDE', 'CDE'],
+  'b-book': ['Livres', 'Books', 'الكتب'], 'b-drives': ['Drives', 'Drives', 'Drive'], 'b-pfe': ['Mémoires', 'Theses', 'المذكرات'], 'b-guides': ['Guides', 'Guides', 'الأدلة'],
+  'o-wall': ['Annonces', 'Listings', 'الإعلانات'], 'o-post': ['Publier', 'Post', 'نشر']
+};
+function rbMeta(k) {
+  var i = lang === 'ar' ? 2 : lang === 'en' ? 1 : 0;
+  return (rbSubs(k) || []).map(function (s) { return META9[s[0]] ? META9[s[0]][i] : s[1]; }).join(lang === 'ar' ? '، ' : ', ');
+}
+
 /* ---------- branchements ---------- */
 function rbSubs(k) {
   if (k === 'wall') return [['legacy', 'Wall of Legacy', function () { return ''; }]];
