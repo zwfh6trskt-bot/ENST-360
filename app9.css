@@ -57,3 +57,4 @@ body.wl9-on main.wl9{position:relative;z-index:1}
 .wl9-player video,.wl9-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .wl9-player .wl9-empty{aspect-ratio:16/9}
 @media(prefers-reduced-motion:reduce){.rb6-t b.gold9,h1.gold9{animation:none}details.tr9 .tr9-b{animation:none}}
+.cv9-c header+p{display:flex;gap:6px;align-items:center}.cv9-c header+p svg{flex:none}
