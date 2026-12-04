@@ -203,9 +203,9 @@ function rbTitle(k) { return k === 'wall' ? 'Wall of Legacy' : RBTITLE8(k); }
 function subPage(k, id) { return k === 'wall' && id === 'legacy' ? legacyPage9() : SUBPAGE8(k, id); }
 function wallRow9() {
   var col = CL5[0];
-  return '<details class="rb6 wl9-card"><summary data-wl9="1" role="link"><span class="rb6-n" aria-hidden="true"></span><span class="ico" style="background:' + col[0] + ';color:' + col[1] + '">' + ic('trophy', 19, '', 1.8) + '</span><span class="rb6-t"><b class="gold9" lang="en" dir="ltr">Wall of Legacy</b><small>' + esc(L3('Mémoire et victoire', 'Memory and victory', 'ذاكرة وانتصار')) + '</small></span><i class="wl9-go" aria-hidden="true">' + ic('arrow-right', 16, 'rtl-flip') + '</i></summary></details>';
+  return '<details class="rb6 wl9-card"><summary data-wl9="1" role="link"><span class="ico" style="background:' + col[0] + ';color:' + col[1] + '">' + ic('trophy', 19, '', 1.8) + '</span><span class="rb6-t"><b class="gold9" lang="en" dir="ltr">Wall of Legacy</b><small>' + esc(L3('Mémoire et victoire', 'Memory and victory', 'ذاكرة وانتصار')) + '</small></span><i class="wl9-go" aria-hidden="true">' + ic('arrow-right', 16, 'rtl-flip') + '</i></summary></details>';
 }
-function rbRow(b, i) { return ROWS8(b, i) + (b === RB7[RB7.length - 1] ? wallRow9() : ''); }
+function home() { return HOME8().replace('<div class="rb6-grid">', function (g) { return g + wallRow9(); }); }
 document.addEventListener('click', function (e) {
   if (!(e.target.closest && e.target.closest('[data-wl9]'))) return;
   e.preventDefault(); location.hash = '#/r/wall/legacy';

@@ -33,10 +33,9 @@ details.tr9:before{height:60px}
 .cv9-c p{margin:6px 0;font-size:13.5px;overflow-wrap:anywhere}
 .cv9-m{color:var(--muted-foreground)}
 .cv9-c.off{opacity:.7}
-/* carte Wall of Legacy : mêmes cartes ; deux lignes de haut sur ordinateur */
-.wl9-card>summary .rb6-n{visibility:hidden}
+/* carte Wall of Legacy : tout en haut, sur la largeur de deux cartes */
+details.wl9-card{grid-column:1/-1}
 .wl9-go{width:32px;height:32px;display:grid;place-items:center;font-style:normal;color:var(--saffron)}
-@media(min-width:861px){details.wl9-card{height:calc((var(--wl9h,83px) * 2) + 14px)}.wl9-card>summary{height:100%}}
 .rb6-t b.gold9,h1.gold9{background:linear-gradient(105deg,#8a6410 0%,#b8860b 30%,#e9b64a 42%,#fff6d0 50%,#e9b64a 58%,#b8860b 70%,#8a6410 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gold9 4.5s linear infinite}
 .rb6-t b.gold9{width:fit-content}
 @keyframes gold9{from{background-position:100% 0}to{background-position:-66.67% 0}}
