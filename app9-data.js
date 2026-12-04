@@ -1,6 +1,5 @@
 /* ENSTP 360 · round 9 — données et références aux versions précédentes */
 var RBSUBS8 = rbSubs;
-var ROWS8 = rbRow;
 var RBTITLE8 = rbTitle;
 var SUBPAGE8 = subPage;
 var AFTER8 = after6;
@@ -36,3 +35,4 @@ var RAIL9 = [
   ['🚇 Métro ➔ Aïn Naâdja', ['Cité Amirouche', 'Cité Mer et Soleil', 'Haï El Badr', 'Les Ateliers', 'Gué de Constantine', 'Aïn Naâdja']],
   ['🚊 Tramway ➔ Dergana', ['Tripoli', 'Caroubier (Gare Routière)', 'La Glacière', 'Pont d’El Harrach', 'Cinq Maisons', 'SAFEX (Pins Maritimes)', 'Bab Ezzouar', 'USTHB', 'Cités Universitaires (CUB)', 'Bordj El Kiffan', 'Café Chergui', 'Faculté Biomédicale', 'Dergana Centre']]
 ];
+var HOME8 = home;
