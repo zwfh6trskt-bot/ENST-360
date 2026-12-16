@@ -107,71 +107,28 @@ document.addEventListener('submit', function (e) {
 setInterval(function () { if (!document.hidden && TR9.open === 't-cov' && document.getElementById('cv9') && !CV9.form) cv9Load(true); }, 30000);
 
 /* ---------- Wall of Legacy ---------- */
-var TXT9 = {
-  hi: 'Bienvenue sur le Wall of Legacy.',
-  p: ['Cet espace est bien plus qu’une simple vitrine : il représente une trace de notre passage, de notre travail et de notre engagement.',
-    'Nous sommes l’équipe gagnante, fiers du chemin parcouru, des défis relevés et de cette aventure qui nous a permis de porter haut les couleurs de l’ENSTP.',
-    'Mais une victoire ne marque pas une fin. Elle devient le point de départ d’un héritage que nous souhaitons transmettre aux générations suivantes.',
-    'Parce que les projets passent, les équipes se succèdent, mais les souvenirs et les accomplissements restent.'],
-  vh: 'Pour les générations à venir',
-  v: ['Chaque génération laisse derrière elle une empreinte. Cette vidéo est notre manière de transmettre un morceau de notre histoire, de partager les moments qui ont marqué notre parcours et de laisser un témoignage à ceux qui prendront la relève.',
-    'À vous qui découvrirez ces images dans les années à venir : continuez à rêver, à entreprendre et à repousser les limites. À votre tour d’écrire la suite de cette histoire.']
-};
-function video9() {
-  var v = LEGACY9.video, m;
-  if (!v) return '<div class="wl9-empty">' + ic('video', 30) + '<span>Vidéo à venir</span></div>';
-  if ((m = v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/))) v = 'https://www.youtube-nocookie.com/embed/' + m[1];
-  else if ((m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) v = 'https://drive.google.com/file/d/' + m[1] + '/preview';
-  else return '<video controls playsinline preload="metadata" src="' + esc(v) + '"' + (LEGACY9.poster ? ' poster="' + esc(LEGACY9.poster) + '"' : '') + '></video>';
-  return '<iframe src="' + esc(v) + '" title="' + esc(TXT9.vh) + '" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+var GAL9 = [
+  ['ENSTP 360°', 'Une vision, sans angles morts', 1280, 960],
+  ['URBEE', 'Your bee everywhere', 1179, 844],
+  ['CAMPIVO', 'Dam good engineers', 1179, 611],
+  ['ENSTP GO', 'Le campus. La vie. Le mouvement', 1179, 644],
+  ['Kangourou', 'Think faster, jump higher', 1179, 846],
+  ['ENSTP NAV', 'La bonne direction, dès le premier jour', 1179, 792]
+];
+(function () {
+  var s = document.createElement('style');
+  s.textContent = '.wg9-row{display:grid;gap:clamp(8px,2.5vw,28px);margin:0 auto 40px;align-items:start;text-align:center}.wg9-1{grid-template-columns:minmax(0,1fr);max-width:980px}.wg9-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px}.wg9-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}.wg9-row figure{margin:0;min-width:0}.wg9-row img{display:block;width:100%;height:auto;border-radius:10px}.wg9-1 img{border:3px solid #d4a017;box-shadow:0 14px 36px rgba(0,0,0,.25)}.wg9-row b{display:block;margin-top:10px;font-family:Fraunces,serif;font-size:clamp(.78rem,2.6vw,1.25rem);overflow-wrap:anywhere}.wg9-1 b{font-size:clamp(1.5rem,5vw,2.3rem)}.wg9-row figcaption span{display:block;margin-top:4px;font-size:clamp(.7rem,2vw,1rem);line-height:1.35}';
+  document.head.appendChild(s);
+})();
+function legacyRow9(n, from, to) {
+  return '<div class="wg9-row wg9-' + n + '">' + GAL9.slice(from, to).map(function (g, i) {
+    return '<figure><img src="legacy-' + (from + i + 1) + '.jpg" width="' + g[2] + '" height="' + g[3] + '" alt="' + esc(g[0]) + '"><figcaption><b' + (from + i === 0 ? ' class="gold9"' : '') + '>' + esc(g[0]) + '</b><span>« ' + esc(g[1]) + ' »</span></figcaption></figure>';
+  }).join('') + '</div>';
 }
 function legacyPage9() {
-  var p = function (t) { return '<p>' + esc(t) + '</p>'; };
   return '<main class="rp x-wrap sp6 sp7 wl9" data-page="wall/legacy"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">' + esc(T6().home) + '</a></nav>' +
     '<div lang="fr" dir="ltr"><header class="wl9-hd"><span class="eyebrow">ENSTP 360</span><h1 class="gold9">Wall of Legacy</h1></header>' +
-    '<section class="wl9-msg"><h2>' + esc(TXT9.hi) + '</h2>' + TXT9.p.map(p).join('') + '</section>' +
-    '<figure class="wl9-trophy">' + (LEGACY9.trophy ? '<img src="' + esc(LEGACY9.trophy) + '" alt="Trophée remporté par notre équipe">' : '<div class="wl9-empty">' + ic('trophy', 34) + '<span>Photo du trophée à venir</span></div>') + '</figure>' +
-    '<section class="wl9-vid"><h2>' + esc(TXT9.vh) + '</h2>' + TXT9.v.map(p).join('') + '<div class="wl9-player">' + video9() + '</div></section></div></main>';
-}
-
-/* confettis dorés : un seul canvas derrière le contenu, intensité liée au défilement */
-var FX9 = null;
-function fx9Stop() {
-  if (!FX9) return;
-  cancelAnimationFrame(FX9.raf); window.removeEventListener('resize', FX9.size);
-  if (FX9.c.parentNode) FX9.c.parentNode.removeChild(FX9.c);
-  document.body.classList.remove('wl9-on'); FX9 = null;
-}
-function fx9Start() {
-  fx9Stop();
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var c = document.createElement('canvas'), x = c.getContext('2d'); if (!x) return;
-  c.className = 'wl9-fx'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); document.body.classList.add('wl9-on');
-  var W, H, f = FX9 = { c: c, raf: 0 }, cols = ['#d4a017', '#e9b64a', '#f6dc9c', '#b8860b', '#fff1c1', '#c99a2e'];
-  f.size = function () { var d = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); };
-  f.size(); window.addEventListener('resize', f.size);
-  var N = window.innerWidth < 700 ? 110 : 200, level = 1, last = 0, ps = [];
-  var spawn = function (p, top) { p.x = Math.random() * W; p.y = top ? -20 - Math.random() * 60 : Math.random() * H - H; p.s = 4 + Math.random() * 7; p.v = 45 + Math.random() * 95; p.w = Math.random() * 6.28; p.r = Math.random() * 6.28; p.vr = (Math.random() - .5) * 4; p.k = Math.random() * 3 | 0; p.col = cols[Math.random() * cols.length | 0]; return p; };
-  for (var i = 0; i < N; i++) ps.push(spawn({}, false));
-  (function step(t) {
-    if (FX9 !== f) return;
-    var dt = last && t ? Math.min((t - last) / 1000, .05) : .016; last = t || 0;
-    var max = document.documentElement.scrollHeight - H, q = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-    level += ((1 - .88 * q) - level) * Math.min(1, dt * 2.5);
-    x.clearRect(0, 0, W, H);
-    var n = Math.max(10, Math.round(N * level));
-    for (var i = 0; i < n; i++) {
-      var p = ps[i]; p.y += p.v * dt; p.w += dt * 2; p.r += p.vr * dt; p.x += Math.sin(p.w) * 22 * dt;
-      if (p.y > H + 20) spawn(p, true);
-      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, .25 + Math.abs(Math.cos(p.w * 1.7)) * .75);
-      x.globalAlpha = .45 + .5 * level; x.fillStyle = Math.cos(p.w * 1.7) > .96 ? '#fffbe8' : p.col;
-      if (p.k === 0) x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66);
-      else if (p.k === 1) { x.beginPath(); x.arc(0, 0, p.s * .38, 0, 6.29); x.fill(); }
-      else x.fillRect(-p.s / 6, -p.s, p.s / 3, p.s * 2);
-      x.restore();
-    }
-    f.raf = requestAnimationFrame(step);
-  })(0);
+    legacyRow9(1, 0, 1) + legacyRow9(2, 1, 3) + legacyRow9(3, 3, 6) + '</div></main>';
 }
 
 /* ---------- accueil : sous le titre, les sous-rubriques en un ou deux mots ---------- */
@@ -212,7 +169,6 @@ document.addEventListener('click', function (e) {
 });
 function after6(r) {
   AFTER8(r);
-  if (r.name === 'sub' && r.slug === 'wall') { if (!FX9) fx9Start(); } else fx9Stop();
   if (document.getElementById('cv9') && TR9.open === 't-cov') cv9Load();
 }
 render();
